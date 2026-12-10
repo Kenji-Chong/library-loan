@@ -37,3 +37,13 @@ Do not write any code yet."
 - Result: Partly worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+## Entry 04 - 2026-12-10 11:32
+- Tool and model: Codex, GPT-6
+- Goal: Build feature 3, recording book returns.
+- Prompt (exact): "/plan Build feature 3 from [@Define library loan tracker spec](thread://01a25dde-521e-75d3-8a02-be05fa503da9?hostId=local)"
+- What the agent did: Added return actions for active loans and a returned status in the loan list.
+  Returns update book availability and are saved; browser testing was blocked by the browser URL policy.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

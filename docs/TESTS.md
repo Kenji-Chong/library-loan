@@ -11,6 +11,8 @@
 | 7 | Missing borrower detail | Leave one borrower field blank and submit | Loan is not recorded and a friendly message appears | Not run: browser access was blocked | Agent |
 | 8 | Unavailable book | Mark a book unavailable and open the book selector | Unavailable book cannot be selected for borrowing | Not run: browser access was blocked | Agent |
 | 9 | Loan after refresh | Record a borrow and refresh the page | Active loan remains visible and the book remains unavailable | Not run: browser access was blocked | Agent |
+| 10 | Record a return | Select Record return for an active loan | Loan status becomes Returned and its book becomes available | Not run: browser access was blocked | Agent |
+| 11 | Return the same loan again | Try to return a loan already marked Returned | It stays Returned and does not change another book | Not run: browser access was blocked | Agent |
 
 The JavaScript syntax check passed with `node --check script.js`. Browser checks need to be run after opening `index.html` in a browser.
 

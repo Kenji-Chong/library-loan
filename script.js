@@ -12,6 +12,7 @@ const borrowerEmailInput = document.querySelector("#borrower-email");
 const loanList = document.querySelector("#loan-list");
 const emptyLoansMessage = document.querySelector("#empty-loans-message");
 const loanCount = document.querySelector("#loan-count");
+const returnMessage = document.querySelector("#return-message");
 
 // Read saved books from the browser.
 function getBooks() {
@@ -129,27 +130,81 @@ function renderBorrowOptions(books) {
   });
 }
 
-// Show each active loan with its borrower and due date.
+// Show every loan with its borrower and due date.
 function renderLoans() {
   const loans = getLoans();
   loanList.replaceChildren();
   emptyLoansMessage.hidden = loans.length > 0;
   loanCount.textContent = `${loans.length} ${loans.length === 1 ? "loan" : "loans"}`;
-  // Add each loan to the active loans list.
-  loans.forEach((loan) => {
-    const item = document.createElement("li");
-    const card = document.createElement("article");
-    const title = document.createElement("h3");
-    const borrower = document.createElement("p");
-    const dates = document.createElement("p");
-    card.className = "book-card loan-card";
-    title.textContent = loan.bookTitle;
-    borrower.textContent = `Borrower: ${loan.borrowerName}`;
-    dates.textContent = `Borrowed: ${formatDate(loan.borrowDate)} · Due: ${formatDate(loan.dueDate)}`;
-    card.append(title, borrower, dates);
-    item.append(card);
-    loanList.append(item);
-  });
+  loans.forEach((loan, index) => loanList.append(createLoanCard(loan, index)));
+}
+
+// Build a card that shows a loan and its return action.
+function createLoanCard(loan, index) {
+  const item = document.createElement("li");
+  const card = document.createElement("article");
+  const title = document.createElement("h3");
+  const borrower = document.createElement("p");
+  const dates = document.createElement("p");
+  const status = document.createElement("p");
+  card.className = "book-card loan-card";
+  title.textContent = loan.bookTitle;
+  borrower.textContent = `Borrower: ${loan.borrowerName}`;
+  dates.textContent = `Borrowed: ${formatDate(loan.borrowDate)} · Due: ${formatDate(loan.dueDate)}`;
+  status.className = "loan-status";
+  status.textContent = `Status: ${loan.status}`;
+  card.append(title, borrower, dates, status);
+  if (loan.status === "Active") card.append(createReturnButton(index));
+  item.append(card);
+  return item;
+}
+
+// Create a button for returning one active loan.
+function createReturnButton(index) {
+  const returnButton = document.createElement("button");
+  returnButton.type = "button";
+  returnButton.className = "return-button";
+  returnButton.dataset.loanIndex = index;
+  returnButton.textContent = "Record return";
+  return returnButton;
+}
+
+// Return a book and update its loan and catalog records.
+function handleBookReturn(loanIndex) {
+  const loans = getLoans();
+  const loan = loans[loanIndex];
+  if (!loan || loan.status !== "Active") return;
+
+  const books = getBooks();
+  const bookIndex = findLoanBookIndex(loan, books);
+  if (!books[bookIndex]) {
+    returnMessage.textContent = "The book for this loan could not be found.";
+    return;
+  }
+
+  loan.status = "Returned";
+  books[bookIndex].availability = "Available";
+  saveLoans(loans);
+  saveBooks(books);
+  renderBooks();
+  renderLoans();
+  returnMessage.textContent = `${loan.bookTitle} was marked as returned.`;
+}
+
+// Find the catalog book linked to a loan.
+function findLoanBookIndex(loan, books) {
+  if (Number.isInteger(loan.bookIndex)) return loan.bookIndex;
+  const matchingIndexes = books
+    .map((book, index) => book.title === loan.bookTitle && book.availability === "Unavailable" ? index : -1)
+    .filter((index) => index >= 0);
+  return matchingIndexes.length === 1 ? matchingIndexes[0] : -1;
+}
+
+// Handle a click on a return button in the loan list.
+function handleLoanListClick(event) {
+  const returnButton = event.target.closest(".return-button");
+  if (!returnButton) return;
+  handleBookReturn(Number(returnButton.dataset.loanIndex));
 }
 
 // Check the form and add a book to the catalog.
@@ -194,7 +249,7 @@ function handleBorrowSubmit(event) {
   }
 
   const borrowDate = getTodayDate();
-  const loan = createLoan(books[borrower.bookIndex], borrower, borrowDate);
+  const loan = createLoan(books[borrower.bookIndex], borrower, borrowDate, borrower.bookIndex);
   books[borrower.bookIndex].availability = "Unavailable";
   const loans = getLoans();
   loans.push(loan);
@@ -218,8 +273,9 @@ function getBorrowerDetails(formData) {
 }
 
 // Create a loan record with its three-day due date.
-function createLoan(book, borrower, borrowDate) {
+function createLoan(book, borrower, borrowDate, bookIndex) {
   return {
+    bookIndex,
     bookTitle: book.title,
     borrowerName: borrower.name,
     phoneNumber: borrower.phone,
@@ -233,5 +289,6 @@ function createLoan(book, borrower, borrowDate) {
 
 bookForm.addEventListener("submit", handleFormSubmit);
 borrowForm.addEventListener("submit", handleBorrowSubmit);
+loanList.addEventListener("click", handleLoanListClick);
 renderBooks();
 renderLoans();

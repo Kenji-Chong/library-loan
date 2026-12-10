@@ -115,6 +115,16 @@ button:hover {
   background: #96332c;
 }
 
+.return-button {
+  min-height: 38px;
+  padding: 8px 12px;
+  background: #397457;
+}
+
+.return-button:hover {
+  background: #285a41;
+}
+
 .page-message {
   min-height: 1.25em;
   margin: 2px 0 0;
@@ -184,6 +194,12 @@ button:hover {
 .loan-card p {
   margin: 6px 0 0;
   color: #587066;
+}
+
+.loan-status {
+  color: #397457;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .availability-unavailable {
