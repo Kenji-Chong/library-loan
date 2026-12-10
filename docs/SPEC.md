@@ -8,9 +8,9 @@ The Library Loan Tracker helps library customers find books and borrow them. Lib
 ## Features
 1. Book catalog
    - Show each book's title, subtitle, author, availability, and genre.
-   - Library staff can add a book to the catalog.
+   - Library staff can add a book to the catalog and edit its title, subtitle, author, availability, and genre.
    - Check: Add a book with all five details and confirm it appears in the catalog.
-   - Check: Try to borrow a book marked unavailable and confirm the borrow is not recorded.
+   - Check: Edit a book's details and confirm the updated values appear in the catalog after refreshing the page.
 2. Borrow a book
    - Let customers borrow an available book and enter their full name, phone number, email, and IC.
    - Set the due date automatically to three days after the borrow date and update availability.

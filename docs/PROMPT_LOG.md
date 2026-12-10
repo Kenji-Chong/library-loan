@@ -77,3 +77,23 @@ Do not write any code yet."
 - Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+## Entry 08 - 2026-12-10 12:53
+- Tool and model: Codex, GPT-6
+- Goal: Add editing book details to the specification.
+- Prompt (exact): "/grill-me add edit books details in my SPEC.md"
+- What the agent did: Updated the book catalog feature to let library staff edit all listed book details.
+  Replaced one catalog check with a check for editing and refresh persistence; wrote no application code.
+- Files changed: docs/SPEC.md, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+## Entry 09 - 2026-12-10 12:57
+- Tool and model: Codex, GPT-6
+- Goal: Let staff edit books in the catalog.
+- Prompt (exact): "/plan build feature 1 edit books in catalog from [@Define library loan tracker spec](thread://01a25dde-521e-75d3-8a02-be05fa503da9?hostId=local)"
+- What the agent did: Added an edit action that loads the book into the existing form and saves changes to localStorage.
+  Added edit checks; browser testing was blocked by the browser URL policy.
+- Files changed: index.html, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

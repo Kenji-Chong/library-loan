@@ -5,6 +5,9 @@ const bookList = document.querySelector("#book-list");
 const pageMessage = document.querySelector("#page-message");
 const emptyMessage = document.querySelector("#empty-message");
 const bookCount = document.querySelector("#book-count");
+const addBookHeading = document.querySelector("#add-book-heading");
+const bookSubmitButton = document.querySelector("#book-submit-button");
+const cancelEditButton = document.querySelector("#cancel-edit-button");
 const borrowForm = document.querySelector("#borrow-form");
 const borrowBook = document.querySelector("#borrow-book");
 const borrowMessage = document.querySelector("#borrow-message");
@@ -13,6 +16,7 @@ const loanList = document.querySelector("#loan-list");
 const emptyLoansMessage = document.querySelector("#empty-loans-message");
 const loanCount = document.querySelector("#loan-count");
 const returnMessage = document.querySelector("#return-message");
+let editingBookIndex = null;
 
 // Read saved books from the browser.
 function getBooks() {
@@ -90,27 +94,71 @@ function renderBooks() {
   bookList.replaceChildren();
   emptyMessage.hidden = books.length > 0;
   bookCount.textContent = `${books.length} ${books.length === 1 ? "book" : "books"}`;
-
-  // Add each book to the catalog list.
-  books.forEach((book) => {
-    const item = document.createElement("li");
-    const card = document.createElement("article");
-    const title = document.createElement("h3");
-    const subtitle = document.createElement("p");
-    const details = document.createElement("p");
-    card.className = "book-card";
-    title.textContent = book.title;
-    subtitle.className = "book-subtitle";
-    subtitle.textContent = book.subtitle;
-    details.className = "book-details";
-    addBookDetail(details, "Author", book.author);
-    addBookDetail(details, "Availability", book.availability, book.availability === "Unavailable" ? "availability-unavailable" : "");
-    addBookDetail(details, "Genre", book.genre);
-    card.append(title, subtitle, details);
-    item.append(card);
-    bookList.append(item);
-  });
+  books.forEach((book, index) => bookList.append(createBookCard(book, index)));
   renderBorrowOptions(books);
+}
+
+// Build one catalog card with its edit button.
+function createBookCard(book, index) {
+  const item = document.createElement("li");
+  const card = document.createElement("article");
+  const title = document.createElement("h3");
+  const subtitle = document.createElement("p");
+  const details = document.createElement("p");
+  const editButton = document.createElement("button");
+  card.className = "book-card";
+  title.textContent = book.title;
+  subtitle.className = "book-subtitle";
+  subtitle.textContent = book.subtitle;
+  details.className = "book-details";
+  addBookDetail(details, "Author", book.author);
+  addBookDetail(details, "Availability", book.availability, book.availability === "Unavailable" ? "availability-unavailable" : "");
+  addBookDetail(details, "Genre", book.genre);
+  editButton.type = "button";
+  editButton.className = "edit-book-button";
+  editButton.dataset.bookIndex = index;
+  editButton.textContent = `Edit ${book.title}`;
+  card.append(title, subtitle, details, editButton);
+  item.append(card);
+  return item;
+}
+
+// Load a book's details into the form for editing.
+function startBookEdit(bookIndex) {
+  const book = getBooks()[bookIndex];
+  if (!book) return;
+  editingBookIndex = bookIndex;
+  bookForm.elements.title.value = book.title;
+  bookForm.elements.subtitle.value = book.subtitle;
+  bookForm.elements.author.value = book.author;
+  bookForm.elements.availability.value = book.availability;
+  bookForm.elements.genre.value = book.genre;
+  addBookHeading.textContent = "Edit book details";
+  bookSubmitButton.textContent = "Save changes";
+  cancelEditButton.hidden = false;
+  showMessage(`Editing ${book.title}.`);
+}
+
+// Reset the form and stop editing a book.
+function cancelBookEdit() {
+  resetBookForm();
+  showMessage("Book editing cancelled.");
+}
+
+// Clear edit mode and restore the add book form.
+function resetBookForm() {
+  editingBookIndex = null;
+  bookForm.reset();
+  addBookHeading.textContent = "Add a book";
+  bookSubmitButton.textContent = "Add book";
+  cancelEditButton.hidden = true;
+}
+
+// Find the edit button clicked in the catalog.
+function handleBookListClick(event) {
+  const editButton = event.target.closest(".edit-book-button");
+  if (!editButton) return;
+  startBookEdit(Number(editButton.dataset.bookIndex));
 }
 
 // Fill the book selector with books that are available.
@@ -232,11 +280,13 @@ function handleFormSubmit(event) {
   }
 
   const books = getBooks();
-  books.push(book);
+  const wasEditing = editingBookIndex !== null;
+  if (wasEditing) books[editingBookIndex] = book;
+  else books.push(book);
   saveBooks(books);
   renderBooks();
-  bookForm.reset();
-  showMessage(`${book.title} was added to the catalog.`);
+  resetBookForm();
+  showMessage(wasEditing ? `${book.title} was updated.` : `${book.title} was added to the catalog.`);
 }
 
 // Check the borrower details and record a loan.
@@ -295,6 +345,8 @@ function createLoan(book, borrower, borrowDate, bookIndex) {
 }
 
 bookForm.addEventListener("submit", handleFormSubmit);
+bookList.addEventListener("click", handleBookListClick);
+cancelEditButton.addEventListener("click", cancelBookEdit);
 borrowForm.addEventListener("submit", handleBorrowSubmit);
 loanList.addEventListener("click", handleLoanListClick);
 renderBooks();

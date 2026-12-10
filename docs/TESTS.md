@@ -17,6 +17,9 @@
 | 13 | Overdue loan | Set an active loan's due date to yesterday and refresh | Loan is labelled Overdue and shown in red | Not run: browser access was blocked | Agent |
 | 14 | Not overdue or returned loan | View an active loan due today and a returned loan due yesterday | Neither loan is labelled Overdue or shown in red | Not run: browser access was blocked | Agent |
 | 15 | Return saved after refresh | Record a return and refresh the page | Loan still shows Returned and the book remains available | Not run: browser access was blocked | Agent |
+| 16 | Edit a book | Select Edit, change the title and availability, then save | Updated details appear in the catalog and the borrow selector follows the new availability | Not run: browser access was blocked | Agent |
+| 17 | Invalid book edit | Clear a required text detail and save the edit | The book is not changed and a friendly message appears | Not run: browser access was blocked | Agent |
+| 18 | Edited book after refresh | Edit a book, save, and refresh the page | Updated details and availability remain saved | Not run: browser access was blocked | Agent |
 
 The JavaScript syntax check passed with `node --check script.js`. Browser checks need to be run after opening `index.html` in a browser.
 

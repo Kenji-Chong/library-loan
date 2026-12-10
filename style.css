@@ -2,6 +2,7 @@
   color-scheme: light;
   font-family: Arial, sans-serif;
   color: #18332a;
+  /* Written by me */
   background: #ecfedc;
 }
 
@@ -106,7 +107,7 @@ button {
 button:hover {
   background: #195d39;
 }
-
+/* Written by me */
 .borrow-button {
   background: #be2626;
 }
