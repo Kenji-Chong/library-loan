@@ -13,6 +13,9 @@
 | 9 | Loan after refresh | Record a borrow and refresh the page | Active loan remains visible and the book remains unavailable | Not run: browser access was blocked | Agent |
 | 10 | Record a return | Select Record return for an active loan | Loan status becomes Returned and its book becomes available | Not run: browser access was blocked | Agent |
 | 11 | Return the same loan again | Try to return a loan already marked Returned | It stays Returned and does not change another book | Not run: browser access was blocked | Agent |
+| 12 | Due date format | Record a loan and view its due date | Due date is shown as DD/MM/YYYY | Not run: browser access was blocked | Agent |
+| 13 | Overdue loan | Set an active loan's due date to yesterday and refresh | Loan is labelled Overdue and shown in red | Not run: browser access was blocked | Agent |
+| 14 | Not overdue or returned loan | View an active loan due today and a returned loan due yesterday | Neither loan is labelled Overdue or shown in red | Not run: browser access was blocked | Agent |
 
 The JavaScript syntax check passed with `node --check script.js`. Browser checks need to be run after opening `index.html` in a browser.
 

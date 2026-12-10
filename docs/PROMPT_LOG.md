@@ -47,3 +47,13 @@ Do not write any code yet."
 - Result: Partly worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+## Entry 05 - 2026-12-10 11:42
+- Tool and model: Codex, GPT-6
+- Goal: Build feature 4, due and overdue tracking.
+- Prompt (exact): "/plan Build feature 4 from [@Define library loan tracker spec](thread://01a25dde-521e-75d3-8a02-be05fa503da9?hostId=local)"
+- What the agent did: Added overdue detection for active loans and red styling while retaining DD/MM/YYYY dates.
+  Added due-date and overdue checks; browser testing was blocked by the browser URL policy.
+- Files changed: script.js, style.css, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

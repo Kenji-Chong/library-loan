@@ -202,6 +202,16 @@ button:hover {
   font-weight: 700;
 }
 
+.overdue-card {
+  border-color: #d76b63;
+  background: #fff6f5;
+}
+
+.loan-card .overdue-text {
+  color: #a52d26;
+  font-weight: 700;
+}
+
 .availability-unavailable {
   background: #fbe9e7;
   color: #9d3029;

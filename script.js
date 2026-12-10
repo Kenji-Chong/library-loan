@@ -147,16 +147,23 @@ function createLoanCard(loan, index) {
   const borrower = document.createElement("p");
   const dates = document.createElement("p");
   const status = document.createElement("p");
-  card.className = "book-card loan-card";
+  const overdue = isLoanOverdue(loan);
+  card.className = overdue ? "book-card loan-card overdue-card" : "book-card loan-card";
   title.textContent = loan.bookTitle;
   borrower.textContent = `Borrower: ${loan.borrowerName}`;
   dates.textContent = `Borrowed: ${formatDate(loan.borrowDate)} · Due: ${formatDate(loan.dueDate)}`;
-  status.className = "loan-status";
-  status.textContent = `Status: ${loan.status}`;
+  if (overdue) dates.className = "overdue-text";
+  status.className = overdue ? "loan-status overdue-text" : "loan-status";
+  status.textContent = `Status: ${overdue ? "Overdue" : loan.status}`;
   card.append(title, borrower, dates, status);
   if (loan.status === "Active") card.append(createReturnButton(index));
   item.append(card);
   return item;
+}
+
+// Check whether an active loan is past its due date.
+function isLoanOverdue(loan) {
+  return loan.status === "Active" && loan.dueDate < getTodayDate();
 }
 
 // Create a button for returning one active loan.
