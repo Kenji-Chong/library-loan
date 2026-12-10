@@ -20,6 +20,7 @@
 | 16 | Edit a book | Select Edit, change the title and availability, then save | Updated details appear in the catalog and the borrow selector follows the new availability | Not run: browser access was blocked | Agent |
 | 17 | Invalid book edit | Clear a required text detail and save the edit | The book is not changed and a friendly message appears | Not run: browser access was blocked | Agent |
 | 18 | Edited book after refresh | Edit a book, save, and refresh the page | Updated details and availability remain saved | Not run: browser access was blocked | Agent |
+| 19 | Edit box visibility | Load the page, then select Edit on a catalog book and cancel | Edit box is hidden at first, appears with that book's details, and hides after cancel | Not run: browser access was blocked | Agent |
 
 The JavaScript syntax check passed with `node --check script.js`. Browser checks need to be run after opening `index.html` in a browser.
 

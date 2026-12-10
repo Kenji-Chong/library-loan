@@ -75,7 +75,7 @@ Do not write any code yet."
   Did not edit style.css.
 - Files changed: docs/PROMPT_LOG.md
 - Result: Worked
-- What I checked or changed myself: STUDENT TO FILL IN
+- What I checked or changed myself: Change color to more clean
 - Commit: STUDENT TO FILL IN
 ## Entry 08 - 2026-12-10 12:53
 - Tool and model: Codex, GPT-6
@@ -93,6 +93,16 @@ Do not write any code yet."
 - Prompt (exact): "/plan build feature 1 edit books in catalog from [@Define library loan tracker spec](thread://01a25dde-521e-75d3-8a02-be05fa503da9?hostId=local)"
 - What the agent did: Added an edit action that loads the book into the existing form and saves changes to localStorage.
   Added edit checks; browser testing was blocked by the browser URL policy.
+- Files changed: index.html, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+## Entry 10 - 2026-12-10 14:24
+- Tool and model: Codex, GPT-6
+- Goal: Show the book edit form in a separate box below the catalog.
+- Prompt (exact): "(see conversation)"
+- What the agent did: Moved editing into a separate box below the catalog that opens for editing and hides after save or cancel.
+  Kept the add form separate and added an edit-box visibility check; browser testing was blocked by the browser URL policy.
 - Files changed: index.html, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
 - Result: Partly worked
 - What I checked or changed myself: STUDENT TO FILL IN

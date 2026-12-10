@@ -36,8 +36,7 @@
         <label for="genre">Genre</label>
         <input id="genre" name="genre" type="text" required>
 
-        <button id="book-submit-button" type="submit">Add book</button>
-        <button id="cancel-edit-button" type="button" hidden>Cancel edit</button>
+        <button type="submit">Add book</button>
         <p id="page-message" class="page-message" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -49,6 +48,34 @@
       </div>
       <p id="empty-message" class="empty-message">No books have been added yet.</p>
       <ul id="book-list" class="book-list" aria-label="Books in the catalog"></ul>
+      <p id="catalog-message" class="page-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="edit-book-panel" class="panel" aria-labelledby="edit-book-heading" hidden>
+      <h2 id="edit-book-heading">Edit book details</h2>
+      <form id="edit-book-form" novalidate>
+        <label for="edit-title">Title</label>
+        <input id="edit-title" name="title" type="text" required>
+
+        <label for="edit-subtitle">Subtitle</label>
+        <input id="edit-subtitle" name="subtitle" type="text" required>
+
+        <label for="edit-author">Author</label>
+        <input id="edit-author" name="author" type="text" required>
+
+        <label for="edit-availability">Availability</label>
+        <select id="edit-availability" name="availability" required>
+          <option value="Available">Available</option>
+          <option value="Unavailable">Unavailable</option>
+        </select>
+
+        <label for="edit-genre">Genre</label>
+        <input id="edit-genre" name="genre" type="text" required>
+
+        <button type="submit">Save changes</button>
+        <button id="cancel-edit-button" type="button">Cancel edit</button>
+        <p id="edit-message" class="page-message" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section class="panel" aria-labelledby="borrow-heading">

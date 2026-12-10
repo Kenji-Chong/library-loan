@@ -5,9 +5,10 @@ const bookList = document.querySelector("#book-list");
 const pageMessage = document.querySelector("#page-message");
 const emptyMessage = document.querySelector("#empty-message");
 const bookCount = document.querySelector("#book-count");
-const addBookHeading = document.querySelector("#add-book-heading");
-const bookSubmitButton = document.querySelector("#book-submit-button");
-const cancelEditButton = document.querySelector("#cancel-edit-button");
+const catalogMessage = document.querySelector("#catalog-message");
+const editBookPanel = document.querySelector("#edit-book-panel");
+const editBookForm = document.querySelector("#edit-book-form");
+const editMessage = document.querySelector("#edit-message");
 const borrowForm = document.querySelector("#borrow-form");
 const borrowBook = document.querySelector("#borrow-book");
 const borrowMessage = document.querySelector("#borrow-message");
@@ -128,30 +129,29 @@ function startBookEdit(bookIndex) {
   const book = getBooks()[bookIndex];
   if (!book) return;
   editingBookIndex = bookIndex;
-  bookForm.elements.title.value = book.title;
-  bookForm.elements.subtitle.value = book.subtitle;
-  bookForm.elements.author.value = book.author;
-  bookForm.elements.availability.value = book.availability;
-  bookForm.elements.genre.value = book.genre;
-  addBookHeading.textContent = "Edit book details";
-  bookSubmitButton.textContent = "Save changes";
-  cancelEditButton.hidden = false;
-  showMessage(`Editing ${book.title}.`);
+  editBookForm.elements.title.value = book.title;
+  editBookForm.elements.subtitle.value = book.subtitle;
+  editBookForm.elements.author.value = book.author;
+  editBookForm.elements.availability.value = book.availability;
+  editBookForm.elements.genre.value = book.genre;
+  catalogMessage.textContent = "";
+  editMessage.textContent = `Editing ${book.title}.`;
+  editBookPanel.hidden = false;
+  editBookPanel.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-// Reset the form and stop editing a book.
+// Hide the edit box and show a cancellation message.
 function cancelBookEdit() {
-  resetBookForm();
-  showMessage("Book editing cancelled.");
+  hideEditBookPanel();
+  catalogMessage.textContent = "Book editing cancelled.";
 }
 
-// Clear edit mode and restore the add book form.
-function resetBookForm() {
+// Clear the edit form and hide its box.
+function hideEditBookPanel() {
   editingBookIndex = null;
-  bookForm.reset();
-  addBookHeading.textContent = "Add a book";
-  bookSubmitButton.textContent = "Add book";
-  cancelEditButton.hidden = true;
+  editBookForm.reset();
+  editBookPanel.hidden = true;
+  editMessage.textContent = "";
 }
 
 // Find the edit button clicked in the catalog.
@@ -262,31 +262,55 @@ function handleLoanListClick(event) {
   handleBookReturn(Number(returnButton.dataset.loanIndex));
 }
 
-// Check the form and add a book to the catalog.
+// Check the add form and add a book to the catalog.
 function handleFormSubmit(event) {
   event.preventDefault();
-  const formData = new FormData(bookForm);
-  const book = {
+  const book = getBookDetails(bookForm);
+  if (!hasBookDetails(book)) {
+    showMessage("Please fill in every book detail.");
+    return;
+  }
+
+  const books = getBooks();
+  books.push(book);
+  saveBooks(books);
+  renderBooks();
+  bookForm.reset();
+  showMessage(`${book.title} was added to the catalog.`);
+}
+
+// Check the edit form and save changes to the selected book.
+function handleEditBookSubmit(event) {
+  event.preventDefault();
+  const book = getBookDetails(editBookForm);
+  if (!hasBookDetails(book)) {
+    editMessage.textContent = "Please fill in every book detail.";
+    return;
+  }
+  const books = getBooks();
+  if (!books[editingBookIndex]) return;
+  books[editingBookIndex] = book;
+  saveBooks(books);
+  renderBooks();
+  hideEditBookPanel();
+  catalogMessage.textContent = `${book.title} was updated.`;
+}
+
+// Read and tidy the details from a book form.
+function getBookDetails(form) {
+  const formData = new FormData(form);
+  return {
     title: formData.get("title").trim(),
     subtitle: formData.get("subtitle").trim(),
     author: formData.get("author").trim(),
     availability: formData.get("availability"),
     genre: formData.get("genre").trim()
   };
+}
 
-  if (!book.title || !book.subtitle || !book.author || !book.genre) {
-    showMessage("Please fill in every book detail.");
-    return;
-  }
-
-  const books = getBooks();
-  const wasEditing = editingBookIndex !== null;
-  if (wasEditing) books[editingBookIndex] = book;
-  else books.push(book);
-  saveBooks(books);
-  renderBooks();
-  resetBookForm();
-  showMessage(wasEditing ? `${book.title} was updated.` : `${book.title} was added to the catalog.`);
+// Check that each required book detail has a value.
+function hasBookDetails(book) {
+  return Boolean(book.title && book.subtitle && book.author && book.genre);
 }
 
 // Check the borrower details and record a loan.
@@ -346,7 +370,8 @@ function createLoan(book, borrower, borrowDate, bookIndex) {
 
 bookForm.addEventListener("submit", handleFormSubmit);
 bookList.addEventListener("click", handleBookListClick);
-cancelEditButton.addEventListener("click", cancelBookEdit);
+editBookForm.addEventListener("submit", handleEditBookSubmit);
+document.querySelector("#cancel-edit-button").addEventListener("click", cancelBookEdit);
 borrowForm.addEventListener("submit", handleBorrowSubmit);
 loanList.addEventListener("click", handleLoanListClick);
 renderBooks();
