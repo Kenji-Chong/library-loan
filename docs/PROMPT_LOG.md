@@ -57,3 +57,13 @@ Do not write any code yet."
 - Result: Partly worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+## Entry 06 - 2026-12-10 11:46
+- Tool and model: Codex, GPT-6
+- Goal: Complete feature 5, saving tracker data.
+- Prompt (exact): "/plan Build feature 5 from [@Define library loan tracker spec](thread://01a25dde-521e-75d3-8a02-be05fa503da9?hostId=local)"
+- What the agent did: Confirmed existing code saves and reloads books and loans with localStorage, including return status and availability.
+  Added the refresh-after-return check; browser testing was blocked by the browser URL policy.
+- Files changed: docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

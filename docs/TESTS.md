@@ -16,6 +16,7 @@
 | 12 | Due date format | Record a loan and view its due date | Due date is shown as DD/MM/YYYY | Not run: browser access was blocked | Agent |
 | 13 | Overdue loan | Set an active loan's due date to yesterday and refresh | Loan is labelled Overdue and shown in red | Not run: browser access was blocked | Agent |
 | 14 | Not overdue or returned loan | View an active loan due today and a returned loan due yesterday | Neither loan is labelled Overdue or shown in red | Not run: browser access was blocked | Agent |
+| 15 | Return saved after refresh | Record a return and refresh the page | Loan still shows Returned and the book remains available | Not run: browser access was blocked | Agent |
 
 The JavaScript syntax check passed with `node --check script.js`. Browser checks need to be run after opening `index.html` in a browser.
 
