@@ -49,6 +49,38 @@
       <p id="empty-message" class="empty-message">No books have been added yet.</p>
       <ul id="book-list" class="book-list" aria-label="Books in the catalog"></ul>
     </section>
+
+    <section class="panel" aria-labelledby="borrow-heading">
+      <h2 id="borrow-heading">Borrow a book</h2>
+      <form id="borrow-form" novalidate>
+        <label for="borrow-book">Available book</label>
+        <select id="borrow-book" name="bookIndex" required></select>
+
+        <label for="borrower-name">Full name</label>
+        <input id="borrower-name" name="borrowerName" type="text" required>
+
+        <label for="borrower-phone">Phone number</label>
+        <input id="borrower-phone" name="phoneNumber" type="tel" required>
+
+        <label for="borrower-email">Email</label>
+        <input id="borrower-email" name="email" type="email" required>
+
+        <label for="borrower-ic">IC number</label>
+        <input id="borrower-ic" name="ic" type="text" required>
+
+        <button type="submit" class="borrow-button">Record borrow</button>
+        <p id="borrow-message" class="page-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="loans-heading">
+      <div class="catalog-heading-row">
+        <h2 id="loans-heading">Active loans</h2>
+        <span id="loan-count" class="book-count">0 loans</span>
+      </div>
+      <p id="empty-loans-message" class="empty-message">No active loans yet.</p>
+      <ul id="loan-list" class="book-list" aria-label="Active loans"></ul>
+    </section>
   </main>
 </body>
 </html>

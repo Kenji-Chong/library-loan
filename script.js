@@ -1,9 +1,17 @@
 const storageKey = "libraryLoanBooks";
+const loanStorageKey = "libraryLoanRecords";
 const bookForm = document.querySelector("#book-form");
 const bookList = document.querySelector("#book-list");
 const pageMessage = document.querySelector("#page-message");
 const emptyMessage = document.querySelector("#empty-message");
 const bookCount = document.querySelector("#book-count");
+const borrowForm = document.querySelector("#borrow-form");
+const borrowBook = document.querySelector("#borrow-book");
+const borrowMessage = document.querySelector("#borrow-message");
+const borrowerEmailInput = document.querySelector("#borrower-email");
+const loanList = document.querySelector("#loan-list");
+const emptyLoansMessage = document.querySelector("#empty-loans-message");
+const loanCount = document.querySelector("#loan-count");
 
 // Read saved books from the browser.
 function getBooks() {
@@ -19,9 +27,52 @@ function saveBooks(books) {
   localStorage.setItem(storageKey, JSON.stringify(books));
 }
 
+// Read saved loan records from the browser.
+function getLoans() {
+  try {
+    return JSON.parse(localStorage.getItem(loanStorageKey)) || [];
+  } catch {
+    return [];
+  }
+}
+
+// Save loan records in the browser.
+function saveLoans(loans) {
+  localStorage.setItem(loanStorageKey, JSON.stringify(loans));
+}
+
 // Show a short message below the form.
 function showMessage(message) {
   pageMessage.textContent = message;
+}
+
+// Show a short message below the borrow form.
+function showBorrowMessage(message) {
+  borrowMessage.textContent = message;
+}
+
+// Return today's date in the browser's local calendar.
+function getTodayDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+// Add three days to a date written as year-month-day.
+function getDueDate(borrowDate) {
+  const [year, month, day] = borrowDate.split("-").map(Number);
+  const dueDate = new Date(year, month - 1, day + 3);
+  const dueMonth = String(dueDate.getMonth() + 1).padStart(2, "0");
+  const dueDay = String(dueDate.getDate()).padStart(2, "0");
+  return `${dueDate.getFullYear()}-${dueMonth}-${dueDay}`;
+}
+
+// Show a year-month-day date as day/month/year.
+function formatDate(dateString) {
+  const [year, month, day] = dateString.split("-");
+  return `${day}/${month}/${year}`;
 }
 
 // Add one detail label to a book card.
@@ -39,6 +90,7 @@ function renderBooks() {
   emptyMessage.hidden = books.length > 0;
   bookCount.textContent = `${books.length} ${books.length === 1 ? "book" : "books"}`;
 
+  // Add each book to the catalog list.
   books.forEach((book) => {
     const item = document.createElement("li");
     const card = document.createElement("article");
@@ -56,6 +108,47 @@ function renderBooks() {
     card.append(title, subtitle, details);
     item.append(card);
     bookList.append(item);
+  });
+  renderBorrowOptions(books);
+}
+
+// Fill the book selector with books that are available.
+function renderBorrowOptions(books) {
+  borrowBook.replaceChildren();
+  const prompt = document.createElement("option");
+  prompt.value = "";
+  prompt.textContent = books.some((book) => book.availability === "Available") ? "Choose a book" : "No books available";
+  borrowBook.append(prompt);
+  // Add each available book to the selector.
+  books.forEach((book, index) => {
+    if (book.availability !== "Available") return;
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = book.title;
+    borrowBook.append(option);
+  });
+}
+
+// Show each active loan with its borrower and due date.
+function renderLoans() {
+  const loans = getLoans();
+  loanList.replaceChildren();
+  emptyLoansMessage.hidden = loans.length > 0;
+  loanCount.textContent = `${loans.length} ${loans.length === 1 ? "loan" : "loans"}`;
+  // Add each loan to the active loans list.
+  loans.forEach((loan) => {
+    const item = document.createElement("li");
+    const card = document.createElement("article");
+    const title = document.createElement("h3");
+    const borrower = document.createElement("p");
+    const dates = document.createElement("p");
+    card.className = "book-card loan-card";
+    title.textContent = loan.bookTitle;
+    borrower.textContent = `Borrower: ${loan.borrowerName}`;
+    dates.textContent = `Borrowed: ${formatDate(loan.borrowDate)} · Due: ${formatDate(loan.dueDate)}`;
+    card.append(title, borrower, dates);
+    item.append(card);
+    loanList.append(item);
   });
 }
 
@@ -84,5 +177,61 @@ function handleFormSubmit(event) {
   showMessage(`${book.title} was added to the catalog.`);
 }
 
+// Check the borrower details and record a loan.
+function handleBorrowSubmit(event) {
+  event.preventDefault();
+  const formData = new FormData(borrowForm);
+  const borrower = getBorrowerDetails(formData);
+  const books = getBooks();
+
+  if (!formData.get("bookIndex") || !borrower.name || !borrower.phone || !borrower.email || !borrower.ic) {
+    showBorrowMessage("Choose an available book and fill in every borrower detail.");
+    return;
+  }
+  if (borrowerEmailInput.validity.typeMismatch || !books[borrower.bookIndex] || books[borrower.bookIndex].availability !== "Available") {
+    showBorrowMessage("Check the email address and choose an available book.");
+    return;
+  }
+
+  const borrowDate = getTodayDate();
+  const loan = createLoan(books[borrower.bookIndex], borrower, borrowDate);
+  books[borrower.bookIndex].availability = "Unavailable";
+  const loans = getLoans();
+  loans.push(loan);
+  saveBooks(books);
+  saveLoans(loans);
+  renderBooks();
+  renderLoans();
+  borrowForm.reset();
+  showBorrowMessage(`${loan.bookTitle} was borrowed. It is due on ${formatDate(loan.dueDate)}.`);
+}
+
+// Collect the borrower details from the form.
+function getBorrowerDetails(formData) {
+  return {
+    bookIndex: Number(formData.get("bookIndex")),
+    name: formData.get("borrowerName").trim(),
+    phone: formData.get("phoneNumber").trim(),
+    email: formData.get("email").trim(),
+    ic: formData.get("ic").trim()
+  };
+}
+
+// Create a loan record with its three-day due date.
+function createLoan(book, borrower, borrowDate) {
+  return {
+    bookTitle: book.title,
+    borrowerName: borrower.name,
+    phoneNumber: borrower.phone,
+    email: borrower.email,
+    ic: borrower.ic,
+    borrowDate,
+    dueDate: getDueDate(borrowDate),
+    status: "Active"
+  };
+}
+
 bookForm.addEventListener("submit", handleFormSubmit);
+borrowForm.addEventListener("submit", handleBorrowSubmit);
 renderBooks();
+renderLoans();

@@ -107,6 +107,14 @@ button:hover {
   background: #195d39;
 }
 
+.borrow-button {
+  background: #b84037;
+}
+
+.borrow-button:hover {
+  background: #96332c;
+}
+
 .page-message {
   min-height: 1.25em;
   margin: 2px 0 0;
@@ -171,6 +179,11 @@ button:hover {
   border-radius: 20px;
   background: #eaf2ec;
   font-size: 0.85rem;
+}
+
+.loan-card p {
+  margin: 6px 0 0;
+  color: #587066;
 }
 
 .availability-unavailable {
