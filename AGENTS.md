@@ -9,13 +9,13 @@
 - Three code files: index.html (structure), style.css (look), script.js (logic). Ask before creating any other code file.
 - Save data in the browser with localStorage. No backend or database unless the student asks.
 - Show money as "RM 0.00" and dates as DD/MM/YYYY.
+- Use green for add book in and red for borrow.
 
 ## Code style
 - Clear English names: totalPrice, not tp. Use const and let, never var.
 - One short comment above every function saying what it does, in simple English.
 - Keep each function under 30 lines.
 - Show messages on the page. Never use alert().
-- Use green for add book in and red for borrow.
 
 ## How to work
 - Explain your plan in simple steps before changing code.

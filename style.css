@@ -2,7 +2,7 @@
   color-scheme: light;
   font-family: Arial, sans-serif;
   color: #18332a;
-  background: #f1f6f2;
+  background: #ecfedc;
 }
 
 * {
@@ -96,7 +96,7 @@ button {
   margin-top: 10px;
   border: 0;
   border-radius: 8px;
-  background: #24764b;
+  background: #24763f;
   color: #fff;
   font: inherit;
   font-weight: 700;
@@ -108,11 +108,11 @@ button:hover {
 }
 
 .borrow-button {
-  background: #b84037;
+  background: #be2626;
 }
 
 .borrow-button:hover {
-  background: #96332c;
+  background: #900a00;
 }
 
 .return-button {

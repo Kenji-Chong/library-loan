@@ -1,6 +1,6 @@
-# Prompt Log: <project name>
+# Prompt Log: <Library Loan Tracker>
 
-Student: <name> | Student ID: <id> | Main tool: Antigravity
+Student: <Kenji Chong Kai Jin> | Student ID: <id> | Main tool: Antigravity
 
 The log-prompt skill adds an entry after every task. Check each entry, then fill in the two STUDENT lines yourself.
 
@@ -65,5 +65,15 @@ Do not write any code yet."
   Added the refresh-after-return check; browser testing was blocked by the browser URL policy.
 - Files changed: docs/TESTS.md, docs/PROMPT_LOG.md
 - Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+## Entry 07 - 2026-12-10 12:13
+- Tool and model: Codex, GPT-6
+- Goal: Record the user's style.css color changes.
+- Prompt (exact): "i was change some colors in style.css you give a new entry in docs/PROMPT_LOG.md"
+- What the agent did: Added a log entry for the user's reported color changes.
+  Did not edit style.css.
+- Files changed: docs/PROMPT_LOG.md
+- Result: Worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
