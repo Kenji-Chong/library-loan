@@ -9,7 +9,9 @@ The Library Loan Tracker helps library customers find books and borrow them. Lib
 1. Book catalog
    - Show each book's title, subtitle, author, availability, and genre.
    - Library staff can add a book to the catalog and edit its title, subtitle, author, availability, and genre.
-   - Check: Add a book with all five details and confirm it appears in the catalog.
+   - Let staff search catalog details and move between pages of books.
+   - Add anchor navigation, popup messages, and simple CSS animation for catalog cards.
+   - Check: Add a book, then search and page through the catalog to find it.
    - Check: Edit a book's details and confirm the updated values appear in the catalog after refreshing the page.
 2. Borrow a book
    - Let customers borrow an available book and enter their full name, phone number, email, and IC.

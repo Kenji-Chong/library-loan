@@ -21,6 +21,10 @@
 | 17 | Invalid book edit | Clear a required text detail and save the edit | The book is not changed and a friendly message appears | Not run: browser access was blocked | Agent |
 | 18 | Edited book after refresh | Edit a book, save, and refresh the page | Updated details and availability remain saved | Not run: browser access was blocked | Agent |
 | 19 | Edit box visibility | Load the page, then select Edit on a catalog book and cancel | Edit box is hidden at first, appears with that book's details, and hides after cancel | Not run: browser access was blocked | Agent |
+| 20 | Catalog search | Type a title, author, or genre in search | Only matching books appear; no match shows a friendly empty message | Not run: browser access was blocked | Agent |
+| 21 | Catalog pagination | Add more than five books and use Previous and Next | Each page shows up to five books and page buttons disable at the ends | Not run: browser access was blocked | Agent |
+| 22 | Anchor navigation | Select each navigation link | Page moves to the matching section | Not run: browser access was blocked | Agent |
+| 23 | Popup and card animation | Add a book, close the popup, and view its catalog card | Popup closes from its button and card animates into view | Not run: browser access was blocked | Agent |
 
 The JavaScript syntax check passed with `node --check script.js`. Browser checks need to be run after opening `index.html` in a browser.
 

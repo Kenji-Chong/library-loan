@@ -5,6 +5,10 @@ const bookList = document.querySelector("#book-list");
 const pageMessage = document.querySelector("#page-message");
 const emptyMessage = document.querySelector("#empty-message");
 const bookCount = document.querySelector("#book-count");
+const catalogSearch = document.querySelector("#catalog-search");
+const pageInformation = document.querySelector("#page-information");
+const previousPageButton = document.querySelector("#previous-page");
+const nextPageButton = document.querySelector("#next-page");
 const catalogMessage = document.querySelector("#catalog-message");
 const editBookPanel = document.querySelector("#edit-book-panel");
 const editBookForm = document.querySelector("#edit-book-form");
@@ -17,7 +21,12 @@ const loanList = document.querySelector("#loan-list");
 const emptyLoansMessage = document.querySelector("#empty-loans-message");
 const loanCount = document.querySelector("#loan-count");
 const returnMessage = document.querySelector("#return-message");
+const messageDialog = document.querySelector("#message-dialog");
+const popupMessage = document.querySelector("#popup-message");
+const closeMessageButton = document.querySelector("#close-message");
+const booksPerPage = 5;
 let editingBookIndex = null;
+let currentCatalogPage = 1;
 
 // Read saved books from the browser.
 function getBooks() {
@@ -50,11 +59,24 @@ function saveLoans(loans) {
 // Show a short message below the form.
 function showMessage(message) {
   pageMessage.textContent = message;
+  showPopupMessage(message);
 }
 
 // Show a short message below the borrow form.
 function showBorrowMessage(message) {
   borrowMessage.textContent = message;
+  showPopupMessage(message);
+}
+
+// Open a small message window with the given text.
+function showPopupMessage(message) {
+  popupMessage.textContent = message;
+  if (!messageDialog.open) messageDialog.showModal();
+}
+
+// Close the message window.
+function closePopupMessage() {
+  messageDialog.close();
 }
 
 // Return today's date in the browser's local calendar.
@@ -92,11 +114,35 @@ function addBookDetail(card, label, value, extraClass = "") {
 // Show every saved book in the catalog.
 function renderBooks() {
   const books = getBooks();
+  const searchText = catalogSearch.value.trim().toLowerCase();
+  const matchingBooks = books
+    .map((book, index) => ({ book, index }))
+    .filter(({ book }) => `${book.title} ${book.subtitle} ${book.author} ${book.genre} ${book.availability}`.toLowerCase().includes(searchText));
   bookList.replaceChildren();
-  emptyMessage.hidden = books.length > 0;
-  bookCount.textContent = `${books.length} ${books.length === 1 ? "book" : "books"}`;
-  books.forEach((book, index) => bookList.append(createBookCard(book, index)));
+  emptyMessage.hidden = matchingBooks.length > 0;
+  emptyMessage.textContent = books.length === 0 ? "No books have been added yet." : "No books match your search.";
+  bookCount.textContent = `${matchingBooks.length} ${matchingBooks.length === 1 ? "book" : "books"}`;
+  const pageCount = Math.max(1, Math.ceil(matchingBooks.length / booksPerPage));
+  currentCatalogPage = Math.min(currentCatalogPage, pageCount);
+  pageInformation.textContent = `Page ${currentCatalogPage} of ${pageCount}`;
+  previousPageButton.disabled = currentCatalogPage === 1;
+  nextPageButton.disabled = currentCatalogPage === pageCount;
+  const firstBookIndex = (currentCatalogPage - 1) * booksPerPage;
+  matchingBooks.slice(firstBookIndex, firstBookIndex + booksPerPage)
+    .forEach(({ book, index }) => bookList.append(createBookCard(book, index)));
   renderBorrowOptions(books);
+}
+
+// Filter the catalog when the search text changes.
+function handleCatalogSearch() {
+  currentCatalogPage = 1;
+  renderBooks();
+}
+
+// Show the previous or next page of catalog books.
+function handlePaginationClick(event) {
+  currentCatalogPage += event.currentTarget.id === "next-page" ? 1 : -1;
+  renderBooks();
 }
 
 // Build one catalog card with its edit button.
@@ -144,6 +190,7 @@ function startBookEdit(bookIndex) {
 function cancelBookEdit() {
   hideEditBookPanel();
   catalogMessage.textContent = "Book editing cancelled.";
+  showPopupMessage("Book editing cancelled.");
 }
 
 // Clear the edit form and hide its box.
@@ -234,6 +281,7 @@ function handleBookReturn(loanIndex) {
   const bookIndex = findLoanBookIndex(loan, books);
   if (!books[bookIndex]) {
     returnMessage.textContent = "The book for this loan could not be found.";
+    showPopupMessage(returnMessage.textContent);
     return;
   }
 
@@ -244,6 +292,7 @@ function handleBookReturn(loanIndex) {
   renderBooks();
   renderLoans();
   returnMessage.textContent = `${loan.bookTitle} was marked as returned.`;
+  showPopupMessage(returnMessage.textContent);
 }
 
 // Find the catalog book linked to a loan.
@@ -285,6 +334,7 @@ function handleEditBookSubmit(event) {
   const book = getBookDetails(editBookForm);
   if (!hasBookDetails(book)) {
     editMessage.textContent = "Please fill in every book detail.";
+    showPopupMessage(editMessage.textContent);
     return;
   }
   const books = getBooks();
@@ -294,6 +344,7 @@ function handleEditBookSubmit(event) {
   renderBooks();
   hideEditBookPanel();
   catalogMessage.textContent = `${book.title} was updated.`;
+  showPopupMessage(catalogMessage.textContent);
 }
 
 // Read and tidy the details from a book form.
@@ -369,9 +420,13 @@ function createLoan(book, borrower, borrowDate, bookIndex) {
 }
 
 bookForm.addEventListener("submit", handleFormSubmit);
+catalogSearch.addEventListener("input", handleCatalogSearch);
+previousPageButton.addEventListener("click", handlePaginationClick);
+nextPageButton.addEventListener("click", handlePaginationClick);
 bookList.addEventListener("click", handleBookListClick);
 editBookForm.addEventListener("submit", handleEditBookSubmit);
 document.querySelector("#cancel-edit-button").addEventListener("click", cancelBookEdit);
+closeMessageButton.addEventListener("click", closePopupMessage);
 borrowForm.addEventListener("submit", handleBorrowSubmit);
 loanList.addEventListener("click", handleLoanListClick);
 renderBooks();

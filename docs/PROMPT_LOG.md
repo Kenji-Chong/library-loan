@@ -107,3 +107,13 @@ Do not write any code yet."
 - Result: Partly worked
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+## Entry 11 - 2026-12-11 14:51
+- Tool and model: Codex, GPT-6
+- Goal: Add catalog pagination, search, anchor navigation, popup messages, and animation.
+- Prompt (exact): "1. List apply pagenation and apply search function\n2. button apply anchor and create navbar with anchor\n3. apply sweetalert\n4. apply gsap animation"
+- What the agent did: Added catalog search and pagination, anchor links, a built-in dialog for messages, and CSS card animation.
+  Updated the spec and test checklist; browser testing was blocked by the browser URL policy.
+- Files changed: index.html, style.css, script.js, docs/SPEC.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
